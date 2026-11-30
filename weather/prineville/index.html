@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Guest weather area page (Nov 30 2026). One page per area,
+       /weather/<area>/. Town-level only: no street address, codes or Wi-Fi.
+       Data is Christian's own (wxd on the KJ7DTS server), passed through the Tasks
+       app's public API. No CORWX. -->
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://tripcheck.com https://www.tripcheck.com https://img.cdn.prod.alertwest.com data:; connect-src 'self' https://tasks.desertsagerentals.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Weather at your stay | Desert Sage Rentals</title>
+  <meta property="og:title" content="Weather at your Desert Sage stay">
+  <meta property="og:description" content="Forecast, alerts, road conditions and road cams near your rental.">
+  <meta property="og:image" content="https://desertsagerentals.com/images/logo.png">
+  <link rel="icon" type="image/png" href="/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    :root { --line: #e3ddd2; --ink: #2b2f27; --muted: #6f7468; --warn: #9a5b1c; --alert: #8c2f1f; }
+    body.wx { background: var(--off-white); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; }
+    body.wx p { margin-bottom: 0; }
+    .wx-wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; width: 100%; }
+    .wx-top { background: #fff; border-bottom: 1px solid var(--line); }
+    .wx-top .wx-wrap { display: flex; align-items: center; gap: 14px; padding-top: 14px; padding-bottom: 14px; }
+    .wx-top img { width: 52px; height: 52px; object-fit: contain; }
+    .wx-top h1 { font-family: var(--font-heading); font-weight: 600; font-size: 1.8rem; line-height: 1.1; }
+    .wx-sub { font-size: .9rem; color: var(--muted); margin-top: 2px; }
+    main { flex: 1; padding: 22px 0 40px; }
+    .wx-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 18px; }
+    .wx-card h2 { font-family: var(--font-heading); font-weight: 600; font-size: 1.45rem; margin-bottom: 10px; }
+    .wx-now { display: grid; grid-template-columns: auto 1fr; gap: 6px 22px; align-items: center; }
+    .wx-temp { font-family: var(--font-heading); font-size: 3.6rem; font-weight: 600; line-height: 1; }
+    .wx-facts { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: .95rem; }
+    .wx-facts b { color: var(--ink); font-weight: 600; }
+    .wx-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .wx-day { border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+    .wx-day .d { font-weight: 600; }
+    .wx-day .hl { font-size: 1.15rem; margin: 4px 0; }
+    .wx-day .hl span { color: var(--muted); }
+    .wx-day .t { font-size: .9rem; color: var(--muted); }
+    .wx-alert { border-left: 4px solid var(--alert); background: #fbf1ee; padding: 10px 12px; border-radius: 6px; margin-bottom: 8px; }
+    .wx-ok { color: var(--muted); }
+    .wx-road { padding: 10px 0; border-top: 1px solid var(--line); }
+    .wx-road:first-of-type { border-top: 0; }
+    .wx-road .r { font-weight: 600; }
+    .wx-road .w { color: var(--muted); font-size: .9rem; }
+    .wx-cams { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .wx-cams figure { margin: 0; }
+    .wx-cams img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: #efebe3; display: block; }
+    .wx-cams figcaption { font-size: .85rem; color: var(--muted); margin-top: 4px; }
+    .wx-note { font-size: .85rem; color: var(--muted); }
+    .wx-stale { color: var(--warn); }
+    .wx-foot { border-top: 1px solid var(--line); background: #fff; padding: 14px 0; font-size: .85rem; color: var(--muted); }
+    .wx-foot a { color: var(--sage-dark); }
+    @media (max-width: 520px) {
+      .wx-temp { font-size: 2.8rem; } .wx-top h1 { font-size: 1.5rem; }
+      .wx-days { grid-template-columns: 1fr 1fr; }
+      .wx-cams { grid-template-columns: 1fr 1fr; gap: 8px; }
+    }
+  </style>
+</head>
+<body class="wx">
+  <header class="wx-top">
+    <div class="wx-wrap">
+      <a href="/"><img src="/images/logo.png" alt="Desert Sage Rentals"></a>
+      <div>
+        <h1 id="wx-title">Weather at your stay</h1>
+        <p class="wx-sub" id="wx-sub">Loading the latest conditions&hellip;</p>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="wx-wrap">
+      <section class="wx-card" id="wx-now-card" hidden>
+        <h2>Right now</h2>
+        <div class="wx-now">
+          <div class="wx-temp" id="wx-temp"></div>
+          <div class="wx-facts" id="wx-facts"></div>
+        </div>
+      </section>
+      <section class="wx-card" id="wx-alerts-card" hidden>
+        <h2>Weather alerts</h2>
+        <div id="wx-alerts"></div>
+      </section>
+      <section class="wx-card" id="wx-days-card" hidden>
+        <h2>Next few days</h2>
+        <div class="wx-days" id="wx-days"></div>
+      </section>
+      <section class="wx-card" id="wx-roads-card" hidden>
+        <h2>Roads nearby</h2>
+        <div id="wx-roads"></div>
+        <p class="wx-note">From ODOT TripCheck. Before you drive, check <a href="https://tripcheck.com/" rel="noopener">tripcheck.com</a> for the full picture.</p>
+      </section>
+      <section class="wx-card" id="wx-cams-card" hidden>
+        <h2>Road cams</h2>
+        <div class="wx-cams" id="wx-cams"></div>
+        <p class="wx-note">Road cams from ODOT TripCheck.</p>
+      </section>
+      <section class="wx-card" id="wx-wxcams-card" hidden>
+        <h2>Weather cams</h2>
+        <div class="wx-cams" id="wx-wxcams"></div>
+        <p class="wx-note">Camera images belong to their owners, credited under each one.</p>
+      </section>
+      <p class="wx-note" id="wx-error" hidden>Weather isn't loading right now. Please try again in a few minutes, or check <a href="https://www.weather.gov/" rel="noopener">weather.gov</a>.</p>
+    </div>
+  </main>
+  <footer class="wx-foot">
+    <div class="wx-wrap">
+      <p>Desert Sage Rentals &middot; Central Oregon &middot; <a href="/">desertsagerentals.com</a> &middot; Questions about your stay? Message us through your booking.</p>
+    </div>
+  </footer>
+  <script src="/weather/weather.js"></script>
+</body>
+</html>
