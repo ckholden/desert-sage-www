@@ -1,4 +1,4 @@
-// Guest weather pages (Nov 30 2026). One page per AREA: /weather/<area>/
+// Guest weather pages (Nov 30 2026; Dec 2026 redesign). One page per AREA: /weather/<area>/
 // (Christian: by area, to make it easier when we have new listings).
 // Data: the Tasks app's public API, which reads Christian's own weather server.
 // localhost or ?dev=1 shows the saved sample instead.
@@ -13,6 +13,8 @@
     'arlington': 'Arlington'
   };
   var TZ = { timeZone: 'America/Los_Angeles' };
+  var ICON_ALERT = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>';
+  var ICON_OK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>';
 
   var qs = new URLSearchParams(location.search);
   var m = location.pathname.match(/\/weather\/([a-z-]+)\/?/);
@@ -26,6 +28,8 @@
     if (text != null) e.textContent = text;
     return e;
   }
+  // Fixed, local SVG strings only (never data from the API).
+  function icon(svg) { var s = el('span'); s.innerHTML = svg; return s.firstChild; }
   function show(i) { $(i).hidden = false; }
   function compass(deg) {
     if (deg == null) return '';
@@ -33,25 +37,32 @@
   }
 
   if (area) {
-    $('wx-title').textContent = 'Weather near ' + AREAS[area];
+    $('wx-title').textContent = AREAS[area] + ', Oregon';
     document.title = 'Weather near ' + AREAS[area] + ' | Desert Sage Rentals';
+    $('wx-cams-title').textContent = 'Road cams near ' + AREAS[area];
   }
 
   function render(d) {
-    var town = AREAS[area] || d.town || 'Central Oregon';
     var when = d.fetched ? new Date(d.fetched) : null;
-    var sub = 'Conditions near ' + town + ', Oregon';
-    if (when) sub += ' · updated ' + when.toLocaleString('en-US', Object.assign({ weekday: 'short', hour: 'numeric', minute: '2-digit' }, TZ));
-    $('wx-sub').textContent = sub;
-    if (when && Date.now() - when.getTime() > 3 * 3600 * 1000) $('wx-sub').classList.add('wx-stale');
+    var sub = $('wx-sub');
+    sub.textContent = when ? 'Updated ' + when.toLocaleString('en-US', Object.assign({ weekday: 'short', hour: 'numeric', minute: '2-digit' }, TZ)) : '';
+    if (when && Date.now() - when.getTime() > 3 * 3600 * 1000) {
+      sub.classList.add('wx-stale');
+      sub.textContent += ' · may be out of date';
+    }
 
+    var days = d.daily || [];
     var n = d.now || {};
     if (n.temp_f != null) {
-      $('wx-temp').textContent = Math.round(n.temp_f) + '°F';
+      var t = $('wx-temp');
+      t.textContent = String(Math.round(n.temp_f));
+      t.appendChild(el('span', 'wx-unit', '°F'));
+      // Today's forecast words sit next to the temperature (the feed has no "sky now" field).
+      if (days[0] && days[0].text) $('wx-cond').textContent = days[0].text;
       var facts = $('wx-facts');
       var add = function (label, val) {
         if (val == null || val === '') return;
-        var s = el('span'); s.appendChild(document.createTextNode(label + ' ')); s.appendChild(el('b', null, val)); facts.appendChild(s);
+        facts.appendChild(el('span', null, label + ' ' + val));
       };
       add('Wind', n.wind_mph != null ? Math.round(n.wind_mph) + ' mph ' + compass(n.wind_dir_deg) + (n.wind_gust_mph ? ', gusts ' + Math.round(n.wind_gust_mph) : '') : null);
       add('Humidity', n.humidity_pct != null ? Math.round(n.humidity_pct) + '%' : null);
@@ -64,28 +75,40 @@
     if (alerts.length) {
       alerts.forEach(function (a) {
         var div = el('div', 'wx-alert');
-        div.appendChild(el('strong', null, a.event || a.headline || 'Weather alert'));
-        if (a.headline && a.event) div.appendChild(el('p', null, a.headline));
+        div.appendChild(icon(ICON_ALERT));
+        var txt = el('div');
+        txt.appendChild(el('strong', null, a.event || a.headline || 'Weather alert'));
+        if (a.headline && a.event) txt.appendChild(el('p', null, a.headline));
+        div.appendChild(txt);
         box.appendChild(div);
       });
     } else {
-      box.appendChild(el('p', 'wx-ok', 'No weather alerts right now.'));
+      var ok = el('div', 'wx-ok');
+      ok.appendChild(icon(ICON_OK));
+      ok.appendChild(el('span', null, 'No weather alerts right now.'));
+      box.appendChild(ok);
     }
     show('wx-alerts-card');
 
-    var days = d.daily || [];
     if (days.length) {
+      $('wx-days-title').textContent = days.length === 5 ? 'Next five days' : 'Next few days';
       days.forEach(function (x) {
-        var c = el('div', 'wx-day');
-        c.appendChild(el('div', 'd', x.label || x.day));
-        var hl = el('div', 'hl', (x.hi != null ? x.hi + '°' : ''));
+        var row = el('div', 'wx-day');
+        var dt = el('div', 'dt');
+        dt.appendChild(el('div', 'd', x.label || x.day));
+        var t = el('div', 't');
+        t.appendChild(el('span', null, x.text || ''));
+        var extra = [];
+        if (x.pop) extra.push(x.pop + '% chance of precipitation');
+        if (x.snow_in) extra.push(x.snow_in + ' in snow');
+        if (extra.length) t.appendChild(el('span', null, extra.join(' · ')));
+        dt.appendChild(t);
+        row.appendChild(dt);
+        var hl = el('div', 'hl');
+        if (x.hi != null) hl.appendChild(el('strong', null, x.hi + '°'));
         if (x.lo != null) hl.appendChild(el('span', null, ' / ' + x.lo + '°'));
-        c.appendChild(hl);
-        var t = x.text || '';
-        if (x.pop) t += (t ? ' · ' : '') + x.pop + '% chance';
-        if (x.snow_in) t += ' · ' + x.snow_in + ' in snow';
-        c.appendChild(el('div', 't', t));
-        $('wx-days').appendChild(c);
+        row.appendChild(hl);
+        $('wx-days').appendChild(row);
       });
       show('wx-days-card');
     }
@@ -104,36 +127,40 @@
           rbox.appendChild(div);
         });
       } else {
-        rbox.appendChild(el('p', 'wx-ok', 'No road problems reported nearby.'));
+        rbox.appendChild(el('p', null, 'No road problems reported nearby.'));
       }
       show('wx-roads-card');
     }
 
-    var cams = d.cams || [];
-    if (cams.length) {
-      cams.forEach(function (c) {
-        if (!/^https:\/\/(www\.)?tripcheck\.com\//.test(c.img || '')) return;
-        var f = el('figure');
-        var img = el('img'); img.src = c.img; img.alt = c.t; img.loading = 'lazy';
-        f.appendChild(img);
-        f.appendChild(el('figcaption', null, c.t + (c.mi != null ? ' · ' + c.mi + ' mi away' : '')));
-        $('wx-cams').appendChild(f);
-      });
-      show('wx-cams-card');
+    function camFigure(c, note) {
+      var f = el('figure');
+      var img = el('img');
+      img.src = c.img; img.alt = c.t || 'Camera image'; img.loading = 'lazy'; img.width = 400; img.height = 300;
+      f.appendChild(img);
+      var cap = el('figcaption');
+      cap.appendChild(el('strong', null, c.t || 'Camera'));
+      if (note) cap.appendChild(el('span', null, ' · ' + note));
+      f.appendChild(cap);
+      return f;
     }
 
+    var cams = d.cams || [];
+    var shown = 0;
+    cams.forEach(function (c) {
+      if (!/^https:\/\/(www\.)?tripcheck\.com\//.test(c.img || '')) return;
+      $('wx-cams').appendChild(camFigure(c, c.mi != null ? c.mi + ' mi away' : ''));
+      shown++;
+    });
+    if (shown) show('wx-cams-card');
+
     var wx = d.wxcams || [];
-    if (wx.length) {
-      wx.forEach(function (c) {
-        if (!/^https:\/\/img\.cdn\.prod\.alertwest\.com\//.test(c.img || '')) return;
-        var f = el('figure');
-        var img = el('img'); img.src = c.img; img.alt = c.t; img.loading = 'lazy';
-        f.appendChild(img);
-        f.appendChild(el('figcaption', null, c.t + (c.provider ? ' · ' + c.provider : '')));
-        $('wx-wxcams').appendChild(f);
-      });
-      show('wx-wxcams-card');
-    }
+    var shownWx = 0;
+    wx.forEach(function (c) {
+      if (!/^https:\/\/img\.cdn\.prod\.alertwest\.com\//.test(c.img || '')) return;
+      $('wx-wxcams').appendChild(camFigure(c, c.provider || ''));
+      shownWx++;
+    });
+    if (shownWx) show('wx-wxcams-card');
   }
 
   function fail(e) {

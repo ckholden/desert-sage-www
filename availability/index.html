@@ -20,24 +20,26 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <style>
+    /* Dec 2026: Desert Sage tokens (styles.css). Booked = sage, open = paper. */
     :root {
-      --booked: #65755B;          /* --sage-dark */
-      --open: #ffffff;
-      --line: #e3ddd2;
-      --ink: #2b2f27;
-      --muted: #6f7468;
-      --past: #efebe3;
+      --booked: #65755B;          /* --sage */
+      --open: #FFFDF9;            /* --paper */
+      --line: #E3DCCF;
+      --ink: #2B2F27;
+      --muted: #5F6658;
+      --past: #ECE6DB;
+      --field-line: #8F887B;
     }
-    body.av { background: var(--off-white); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; }
+    body.av { background: var(--cream); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; }
     body.av .av-top p, body.av .av-foot p { margin-bottom: 0; }
     .av-wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
-    .av-top { background: #fff; border-bottom: 1px solid var(--line); }
+    .av-top { background: var(--paper); border-bottom: 1px solid var(--line); }
     .av-top .av-wrap { display: flex; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
     .av-top img { width: 52px; height: 52px; object-fit: contain; display: block; }
-    .av-top h1 { font-family: var(--font-heading); font-weight: 600; font-size: 1.9rem; line-height: 1.1; color: var(--ink); }
+    .av-top h1 { font-family: var(--font-heading); font-weight: 600; font-size: 2rem; line-height: 1.05; color: var(--ink); }
     .av-updated { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
-    .av-updated.is-stale { color: #9a5b1c; }
+    .av-updated.is-stale { color: #8A4B12; font-weight: 600; }
 
     .av-main { padding-top: 22px; padding-bottom: 40px; flex: 1 0 auto; width: 100%; }
 
@@ -46,17 +48,17 @@
     .av-field label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
     .av-field select {
       font: inherit; font-size: 1rem; color: var(--ink); background: #fff;
-      border: 1px solid #cfc8bb; border-radius: 10px; padding: 10px 12px; min-height: 44px; width: 100%;
+      border: 1.5px solid var(--field-line); border-radius: 10px; padding: 10px 12px; min-height: 48px; width: 100%;
     }
     .av-btn {
       font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer;
-      background: var(--sage-dark); color: #fff; border: 0; border-radius: 10px; padding: 11px 16px; min-height: 44px;
+      background: var(--sage); color: #fff; border: 0; border-radius: 10px; padding: 11px 18px; min-height: 48px;
     }
-    .av-btn:hover { background: #56654d; }
-    .av-btn:focus-visible, .av-field select:focus-visible, .av-link:focus-visible, .av-name-btn:focus-visible { outline: 3px solid #b9c7ad; outline-offset: 2px; }
+    .av-btn:hover { background: var(--sage-deep); }
+    .av-btn:focus-visible, .av-field select:focus-visible, .av-link:focus-visible, .av-name-btn:focus-visible { outline: 3px solid var(--sage-deep); outline-offset: 2px; }
     .av-btn:disabled, .av-field select:disabled { opacity: 0.5; cursor: not-allowed; }
-    .av-btn--ghost { background: #fff; color: var(--sage-dark); border: 1px solid #cfc8bb; }
-    .av-btn--ghost:hover { background: #f4f1ea; }
+    .av-btn--ghost { background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink); }
+    .av-btn--ghost:hover { background: var(--ink); color: var(--paper); }
 
     .av-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 18px 0 6px; font-size: 0.88rem; color: var(--muted); }
     .av-legend span { display: inline-flex; align-items: center; gap: 7px; }
@@ -77,47 +79,47 @@
     .av-status .av-btn { margin-top: 12px; }
     .av-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 0.92rem; box-shadow: 0 6px 24px rgba(0,0,0,.18); z-index: 10; opacity: 0; pointer-events: none; transition: opacity .2s; max-width: calc(100vw - 32px); }
     .av-toast.is-on { opacity: 1; }
-    .av-share { position: fixed; left: 16px; right: 16px; bottom: 16px; max-width: 520px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 40px rgba(0,0,0,.2); padding: 14px; z-index: 11; }
+    .av-share { position: fixed; left: 16px; right: 16px; bottom: 16px; max-width: 520px; margin: 0 auto; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 40px rgba(0,0,0,.2); padding: 14px; z-index: 11; }
     .av-share label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
     .av-share-row { display: flex; gap: 8px; }
-    .av-share input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid #cfc8bb; border-radius: 10px; color: var(--ink); }
+    .av-share input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 10px 12px; border: 1.5px solid var(--field-line); border-radius: 10px; color: var(--ink); }
 
     /* ---- All homes: rows = homes, columns = days ---- */
-    .av-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+    .av-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
     table.av-grid { border-collapse: separate; border-spacing: 0; font-size: 0.78rem; }
     .av-grid th, .av-grid td { padding: 0; }
-    .av-grid thead th { background: #fff; font-weight: 600; color: var(--muted); text-align: center; }
+    .av-grid thead th { background: var(--paper); font-weight: 600; color: var(--muted); text-align: center; }
     .av-grid .m th { text-align: left; font-family: var(--font-heading); font-size: 1.05rem; color: var(--ink); padding: 8px 6px 2px; white-space: nowrap; border-left: 1px solid var(--line); }
     .av-grid .m th:first-child { border-left: 0; }
     .av-grid .dn th { width: 30px; min-width: 30px; padding: 2px 0 6px; line-height: 1.15; }
     .av-grid .dn th small { display: block; font-weight: 500; font-size: 0.66rem; }
     .av-grid .dn th.is-today { color: var(--sage-dark); }
     .av-grid .dn th.is-first small, .av-grid .dn th.is-today small { font-weight: 700; color: var(--ink); }
-    .av-scroll:focus-visible { outline: 3px solid #b9c7ad; outline-offset: 2px; }
+    .av-scroll:focus-visible { outline: 3px solid var(--sage-deep); outline-offset: 2px; }
     .av-grid .corner, .av-grid tbody th {
-      position: sticky; left: 0; z-index: 2; background: #fff; text-align: left;
+      position: sticky; left: 0; z-index: 2; background: var(--paper); text-align: left;
       min-width: 150px; max-width: 150px; border-right: 1px solid var(--line);
     }
     .av-grid tbody th { padding: 6px 10px; vertical-align: middle; border-top: 1px solid var(--line); }
     .av-grid tbody td { border-top: 1px solid var(--line); padding: 5px 2px; }
     .av-grid tbody .d { width: 26px; height: 26px; border-radius: 5px; margin: 0 auto; }
-    .av-name-btn { display: block; width: 100%; min-height: 28px; text-align: left; background: none; border: 0; padding: 4px 0; font: inherit; font-weight: 600; font-size: 0.86rem; color: var(--ink); cursor: pointer; line-height: 1.25; }
+    .av-name-btn { display: block; width: 100%; min-height: 44px; text-align: left; background: none; border: 0; padding: 4px 0; font: inherit; font-weight: 600; font-size: 0.86rem; color: var(--ink); cursor: pointer; line-height: 1.25; }
     .av-chev { color: var(--sage-dark); }
     .av-name-btn:hover { color: var(--sage-dark); text-decoration: underline; }
-    .av-link { display: inline-block; min-height: 28px; margin-top: 4px; background: none; border: 0; padding: 4px 0; font: inherit; font-size: 0.8rem; color: var(--sage-dark); cursor: pointer; text-decoration: underline; }
+    .av-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; background: none; border: 0; padding: 4px 0; font: inherit; font-size: 0.8rem; color: var(--sage-dark); cursor: pointer; text-decoration: underline; }
     .av-more { margin-top: 12px; }
 
     /* ---- One home: month calendars ---- */
     .av-home-head { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 8px 0 16px; }
     .av-home-head img { width: 132px; height: 90px; object-fit: cover; border-radius: 10px; display: block; background: #e7e2d8; }
     .av-home-head h2 { font-family: var(--font-heading); font-weight: 600; font-size: 1.8rem; line-height: 1.1; }
-    .av-open-box { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin-bottom: 16px; }
+    .av-open-box { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin-bottom: 16px; }
     .av-open-box h3 { font-family: var(--font-heading); font-weight: 600; font-size: 1.2rem; margin-bottom: 6px; }
     body.av .av-open { list-style: disc; padding-left: 20px; margin: 0; columns: 2 220px; column-gap: 24px; font-size: 0.92rem; }
     body.av .av-open li { margin: 0 0 4px; break-inside: avoid; }
     body.av .av-small { font-size: 0.85rem; color: var(--muted); margin: 6px 0 0; }
     .av-months { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
-    .av-month { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 14px; }
+    .av-month { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 14px; }
     .av-month h3 { font-family: var(--font-heading); font-weight: 600; font-size: 1.25rem; margin-bottom: 6px; }
     .av-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
     .av-cal .wd { text-align: center; font-size: 0.7rem; font-weight: 600; color: var(--muted); padding-bottom: 2px; }
@@ -126,13 +128,14 @@
     .av-home-head h2:focus { outline: none; }
     .av-cal .d span { position: absolute; top: 3px; left: 5px; font-weight: 600; color: var(--ink); line-height: 1; }
     .av-cal .d-b span, .av-cal .d-co span { color: #fff; }
-    .av-cal .d-past span, .av-cal .d-na span { color: #aaa497; font-weight: 500; }
+    .av-cal .d-past span, .av-cal .d-na span { color: #6A6559; font-weight: 500; }
     .av-cal .d.is-today { box-shadow: 0 0 0 2px var(--ink); }
     .av-cal .blank { visibility: hidden; }
 
     .av-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-    .av-foot { border-top: 1px solid var(--line); background: #fff; padding: 18px 0 26px; font-size: 0.9rem; color: var(--muted); }
-    .av-foot a { color: var(--sage-dark); text-decoration: underline; }
+    .av-foot { background: var(--ink); padding: 18px 0 24px; font-size: 0.9rem; color: var(--on-dark-muted); }
+    .av-foot a { color: var(--on-dark); text-decoration: underline; display: inline-flex; align-items: center; min-height: 44px; }
+    .av-foot a:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
 
     @media (max-width: 768px) {
       .av-top h1 { font-size: 1.6rem; }
@@ -147,7 +150,7 @@
 <body class="av">
   <header class="av-top">
     <div class="av-wrap">
-      <a href="/" aria-label="Desert Sage Rentals home"><img src="/images/logo.png" alt="Desert Sage Rentals"></a>
+      <a href="/" aria-label="Desert Sage Rentals home"><img src="/images/logo.png" alt="" width="52" height="52"></a>
       <div>
         <h1>Availability</h1>
         <p class="av-updated" id="av-updated" aria-live="polite"></p>

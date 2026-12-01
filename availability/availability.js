@@ -365,7 +365,7 @@
         (stretches.length > 12 ? '<p class="av-small">and ' + (stretches.length - 12) + ' more. See the calendar below.</p>' : '')
       : '<p class="av-small">No open nights in the next ' + SUMMARY_DAYS + ' days.</p>';
 
-    var img = h.image ? '<img src="' + esc(h.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '';
+    var img = h.image ? '<img src="' + esc(h.image) + '" alt="" width="132" height="90" loading="lazy" referrerpolicy="no-referrer">' : '';
     el.one.setAttribute('aria-label', h.name);
     el.one.innerHTML = '<div class="av-home-head">' + img + '<div><h2 tabindex="-1">' + esc(h.name) + '</h2>' +
       '<button type="button" class="av-link" data-copy="' + esc(h.id) + '">Share link to this home</button></div></div>' +

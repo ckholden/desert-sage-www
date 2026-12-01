@@ -3,8 +3,18 @@
     "id": 853147,
     "name": "The Parkside Craftsman",
     "location": "Prineville, Oregon",
+    "area": "Prineville",
+    "locality": "Prineville",
+    "bedrooms": 3,
+    "facts": [
+      "3 bedrooms",
+      "2.5 baths",
+      "Hot tub",
+      "Fenced yard"
+    ],
     "blurb": "Near downtown Prineville, this cozy 3-bedroom, 2.5-bath craftsman has a private hot tub, two living rooms, air hockey and a fenced yard for your pup. Walk to trails, breweries, restaurants and parks, with Prineville Reservoir and Smith Rock a short drive away.",
     "petFriendly": true,
+    "featured": true,
     "image": "images/properties/the-parkside-craftsman.jpg",
     "bookDirectUrl": "https://book.desertsagerentals.com/en/all-properties",
     "airbnbUrl": "https://www.airbnb.com/rooms/1787809426455297916"
@@ -13,8 +23,15 @@
     "id": 745455,
     "name": "Bitterroot Butte",
     "location": "Juniper Canyon · Prineville Reservoir",
+    "area": "Prineville Reservoir",
+    "locality": "Prineville",
+    "facts": [
+      "Sleeps 10",
+      "Reservoir and mountain views"
+    ],
     "blurb": "Spacious group getaway sleeping 10 comfortably (up to 12 with couch and/or bringing an air bed). Stunning views of Prineville Reservoir and surrounding mountains.",
     "petFriendly": true,
+    "featured": true,
     "image": "images/properties/bitterroot-butte.jpg",
     "bookDirectUrl": "https://book.desertsagerentals.com/en/all-properties",
     "airbnbUrl": "https://www.airbnb.com/rooms/1110394862217829892"
@@ -23,6 +40,13 @@
     "id": 745456,
     "name": "The Juniper House",
     "location": "Prineville, Oregon",
+    "area": "Prineville",
+    "locality": "Prineville",
+    "bedrooms": 4,
+    "facts": [
+      "4 bedrooms",
+      "2.5 baths"
+    ],
     "blurb": "Welcome to The Juniper House, a charming and spacious 4-bedroom, 2.5-bath home, ideal for family get-togethers, leisure, and rest between adventures.",
     "petFriendly": true,
     "image": "images/properties/the-juniper-house.jpg",
@@ -33,6 +57,15 @@
     "id": 745457,
     "name": "High Desert Retreat",
     "location": "Prineville, Oregon",
+    "area": "Prineville",
+    "locality": "Prineville",
+    "bedrooms": 2,
+    "facts": [
+      "2 bedrooms",
+      "1 bath",
+      "Sleeps 4",
+      "Single level"
+    ],
     "blurb": "Welcome to High Desert Retreat: Adventure Basecamp Prineville. This single-level 2-bedroom, 1-bath rental sleeps 4. A short drive to downtown Prineville's restaurants, coffee, and breweries, and close to the fairgrounds, with easy driving access to Prineville Reservoir, Ochoco Reservoir, and the Ochoco Mountains.",
     "petFriendly": false,
     "image": "images/properties/high-desert-retreat.jpg",
@@ -43,8 +76,14 @@
     "id": 745459,
     "name": "Arlington Home",
     "location": "Arlington · Columbia River Gorge",
+    "area": "Arlington",
+    "locality": "Arlington",
+    "facts": [
+      "Above the Columbia River"
+    ],
     "blurb": "Welcome to Arlington House, your stylish retreat perched above the peaceful town of Arlington, Oregon and the mighty Columbia River at the far east end of the breathtaking Columbia River Gorge.",
     "petFriendly": true,
+    "featured": true,
     "image": "images/properties/arlington-home.jpg",
     "bookDirectUrl": "https://book.desertsagerentals.com/en/all-properties",
     "airbnbUrl": "https://www.airbnb.com/rooms/1539976942181572898"
@@ -53,6 +92,11 @@
     "id": 745460,
     "name": "Court St. Cottage",
     "location": "Downtown Prineville",
+    "area": "Downtown Prineville",
+    "locality": "Prineville",
+    "facts": [
+      "Walk to shops, restaurants and coffee"
+    ],
     "blurb": "Welcome to Court Street Cottage, a one-of-a-kind and cozy home nestled in the heart of Downtown Prineville, Oregon! Walk to shops, restaurants and coffee houses.",
     "petFriendly": true,
     "image": "images/properties/court-st-cottage.jpg",
@@ -63,8 +107,18 @@
     "id": 754448,
     "name": "Lakefront Retreat",
     "location": "Ochoco Lake, Oregon",
-    "blurb": "Welcome to Lakefront Retreat on the shores of Ochoco Lake. This peaceful 4BR/2BA lakefront home sleeps 10 and offers direct access for kayaking, fishing, and swimming.",
+    "area": "Ochoco Lake",
+    "locality": "Prineville",
+    "bedrooms": 4,
+    "facts": [
+      "4 bedrooms",
+      "2 baths",
+      "Sleeps 10",
+      "On the lake"
+    ],
+    "blurb": "Welcome to Lakefront Retreat on the shores of Ochoco Lake. This peaceful 4-bedroom, 2-bath lakefront home sleeps 10 and offers direct access for kayaking, fishing, and swimming.",
     "petFriendly": true,
+    "featured": true,
     "image": "images/properties/lakefront-retreat.jpg",
     "bookDirectUrl": "https://book.desertsagerentals.com/en/all-properties",
     "airbnbUrl": "https://www.airbnb.com/rooms/1611066113769513005"
@@ -73,7 +127,13 @@
     "id": 767647,
     "name": "The Rooftop on Third",
     "location": "Downtown Prineville",
-    "blurb": "Two private suites + rooftop deck in downtown Prineville. New Orleans-inspired home with two suites joined by a covered breezeway — ideal for two couples or groups wanting privacy AND shared space.",
+    "area": "Downtown Prineville",
+    "locality": "Prineville",
+    "facts": [
+      "Two private suites",
+      "Rooftop deck"
+    ],
+    "blurb": "Two private suites and a rooftop deck in downtown Prineville. A New Orleans-inspired home with two suites joined by a covered breezeway, ideal for two couples or groups wanting privacy and shared space.",
     "petFriendly": false,
     "image": "images/properties/the-rooftop-on-third.jpg",
     "bookDirectUrl": "https://book.desertsagerentals.com/en/all-properties",
@@ -83,6 +143,13 @@
     "id": 827481,
     "name": "Desert Dream Cottage",
     "location": "Downtown Prineville",
+    "area": "Prineville",
+    "locality": "Prineville",
+    "facts": [
+      "1947 bungalow",
+      "Air conditioning",
+      "Fenced backyard"
+    ],
     "blurb": "Welcome to Desert Dream Cottage, a lovingly kept 1947 bungalow just a short walk from downtown Prineville. Original hardwood floors, sunny bay windows, air conditioning, and a large, fully fenced backyard make this charming home a cozy base for exploring Central Oregon.",
     "petFriendly": true,
     "image": "images/properties/desert-dream-cottage.jpg",

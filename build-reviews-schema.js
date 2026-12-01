@@ -22,14 +22,25 @@ const API_URL = 'https://tasks.desertsagerentals.com/api/public/reviews';
   if (!res.ok) throw new Error('Reviews API HTTP ' + res.status);
   const data = await res.json();
   const agg = data.aggregate;
-  if (!agg || !agg.count) throw new Error('Reviews API returned no aggregate data — aborting, not overwriting with stale/empty values');
+  if (!agg || !agg.count) throw new Error('Reviews API returned no aggregate data; aborting, not overwriting with stale/empty values');
 
+  // Same business node as the home page (LodgingBusiness, shared @id), plus the
+  // live aggregate. Town-level address only.
   const ld = {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
+    '@type': 'LodgingBusiness',
+    '@id': 'https://desertsagerentals.com/#business',
     name: 'Desert Sage Rentals',
-    url: 'https://desertsagerentals.com',
+    url: 'https://desertsagerentals.com/',
     telephone: '+1-541-362-1879',
+    image: 'https://desertsagerentals.com/images/hero-home.jpg',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Prineville',
+      addressRegion: 'OR',
+      postalCode: '97754',
+      addressCountry: 'US'
+    },
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: String(Math.round(agg.avg_rating * 100) / 100),
@@ -40,9 +51,11 @@ const API_URL = 'https://tasks.desertsagerentals.com/api/public/reviews';
   const block = '<script type="application/ld+json">\n  ' + JSON.stringify(ld, null, 2) + '\n  </script>';
 
   let html = fs.readFileSync('reviews.html', 'utf8');
-  const before = html;
-  html = html.replace(/<!-- LD:START -->[\s\S]*?<!-- LD:END -->/, '<!-- LD:START -->\n  ' + block + '\n  <!-- LD:END -->');
-  if (html === before) throw new Error('LD:START/LD:END markers not found in reviews.html — aborting');
+  // Test for the markers instead of comparing before/after: a re-run with
+  // unchanged numbers produces identical HTML and is not an error.
+  const markers = /<!-- LD:START -->[\s\S]*?<!-- LD:END -->/;
+  if (!markers.test(html)) throw new Error('LD:START/LD:END markers not found in reviews.html; aborting');
+  html = html.replace(markers, '<!-- LD:START -->\n  ' + block + '\n  <!-- LD:END -->');
   fs.writeFileSync('reviews.html', html);
   console.log('Built AggregateRating JSON-LD: ' + ld.aggregateRating.ratingValue + ' stars, ' + ld.aggregateRating.reviewCount + ' reviews');
 })().catch(err => {
