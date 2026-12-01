@@ -90,20 +90,24 @@
       show('wx-days-card');
     }
 
-    var roads = d.roads || [];
-    var rbox = $('wx-roads');
-    if (roads.length) {
-      roads.forEach(function (r) {
-        var div = el('div', 'wx-road');
-        div.appendChild(el('div', 'r', [r.route, r.where].filter(Boolean).join(': ')));
-        div.appendChild(el('div', null, r.headline || ''));
-        if (r.impact) div.appendChild(el('div', 'w', r.impact));
-        rbox.appendChild(div);
-      });
-    } else {
-      rbox.appendChild(el('p', 'wx-ok', 'No road problems reported nearby.'));
+    // roads === null: no road-report source for this area (Arlington), so no card at all
+    // rather than a "no problems" line we can't back up.
+    if (d.roads !== null) {
+      var roads = d.roads || [];
+      var rbox = $('wx-roads');
+      if (roads.length) {
+        roads.forEach(function (r) {
+          var div = el('div', 'wx-road');
+          div.appendChild(el('div', 'r', [r.route, r.where].filter(Boolean).join(': ')));
+          div.appendChild(el('div', null, r.headline || ''));
+          if (r.impact) div.appendChild(el('div', 'w', r.impact));
+          rbox.appendChild(div);
+        });
+      } else {
+        rbox.appendChild(el('p', 'wx-ok', 'No road problems reported nearby.'));
+      }
+      show('wx-roads-card');
     }
-    show('wx-roads-card');
 
     var cams = d.cams || [];
     if (cams.length) {
