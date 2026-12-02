@@ -91,7 +91,9 @@
         <div class="form-card">
           <h2>Tell us about your property</h2>
           <p class="form-card__intro">Fill out the form below and we'll send you a complimentary rental analysis with estimated earnings and recommendations.</p>
-          <form action="https://formspree.io/f/mjgenydq" method="POST" id="analysis-form" data-ajax-form data-status="form-status" data-ok="Thank you! We'll review your property details and send your rental analysis shortly.">
+          <form action="https://tasks.desertsagerentals.com/api/public/contact" data-fallback="https://formspree.io/f/mjgenydq" data-urlencoded method="POST" id="analysis-form" data-ajax-form data-status="form-status" data-ok="Thank you! We'll review your property details and send your rental analysis shortly.">
+            <input type="hidden" name="form" value="rental_analysis">
+            <div class="hp" aria-hidden="true"><label for="company_fax">Leave this empty</label><input type="text" id="company_fax" name="company_fax" tabindex="-1" autocomplete="off"></div>
             <input type="hidden" name="_subject" value="New Rental Analysis Request">
             <div class="form-grid">
               <div class="field">

@@ -46,7 +46,7 @@
     });
   }
 
-  // ---- Formspree forms
+  // ---- Contact and rental-analysis forms
   Array.prototype.forEach.call(document.querySelectorAll('form[data-ajax-form]'), function (form) {
     var status = document.getElementById(form.getAttribute('data-status') || '');
     var okText = form.getAttribute('data-ok') || 'Thank you! We will be in touch shortly.';
@@ -61,13 +61,34 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (button) button.disabled = true;
-      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-        .then(function (res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
+      // Forms post to DSR Tasks (urlencoded, so the browser sends no preflight).
+      // If Tasks can't be reached or errors, the same form goes to data-fallback
+      // (Formspree), so a message is never lost. A 400 (bad field) or 429 (too
+      // many) is an answer, not an outage, so it shows instead of retrying.
+      var fallback = form.getAttribute('data-fallback');
+      function post(url, encoded) {
+        var data = new FormData(form);
+        return fetch(url, { method: 'POST', body: encoded ? new URLSearchParams(data) : data, headers: { Accept: 'application/json' } })
+          .then(function (res) {
+            if (res.ok) return;
+            return res.json().catch(function () { return {}; }).then(function (j) {
+              var err = new Error('HTTP ' + res.status);
+              err.status = res.status;
+              err.text = j && j.error;
+              throw err;
+            });
+          });
+      }
+      post(form.action, form.hasAttribute('data-urlencoded'))
+        .catch(function (err) {
+          if (!fallback || err.status === 400 || err.status === 429) throw err;
+          return post(fallback, false);
+        })
+        .then(function () {
           say(okText, true);
           form.reset();
         })
-        .catch(function () { say(errText, false); })
+        .catch(function (err) { say((err && (err.status === 400 || err.status === 429) && err.text) || errText, false); })
         .then(function () { if (button) button.disabled = false; });
     });
   });

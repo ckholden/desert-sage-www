@@ -75,7 +75,9 @@
       <div class="wrap form-layout">
         <div class="form-card">
           <h2>Send us a note</h2>
-          <form action="https://formspree.io/f/mjgenydq" method="POST" id="contact-form" data-ajax-form data-status="form-status" data-ok="Thank you for your note! We will be in touch with you shortly.">
+          <form action="https://tasks.desertsagerentals.com/api/public/contact" data-fallback="https://formspree.io/f/mjgenydq" data-urlencoded method="POST" id="contact-form" data-ajax-form data-status="form-status" data-ok="Thank you for your note! We will be in touch with you shortly.">
+            <input type="hidden" name="form" value="contact">
+            <div class="hp" aria-hidden="true"><label for="company_fax">Leave this empty</label><input type="text" id="company_fax" name="company_fax" tabindex="-1" autocomplete="off"></div>
             <div class="field">
               <label for="name">Name <span class="req">(required)</span></label>
               <input type="text" id="name" name="name" autocomplete="name" required>

@@ -374,6 +374,8 @@ h1, h2, h3, h4 {
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--sage-deep); box-shadow: 0 0 0 3px rgba(74, 88, 66, .3); }
 .form-status { margin-top: 16px; font-weight: 600; padding: 12px 14px; border-radius: 12px; }
 .form-status[hidden] { display: none; }
+/* Spam trap: off-screen, not display:none (some bots skip hidden fields). */
+.hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
 .form-status--ok { background: var(--tint); color: var(--tint-ink); }
 .form-status--error { background: var(--alert-bg); color: var(--alert-ink); }
 .info-card { display: flex; flex-direction: column; gap: 14px; }
