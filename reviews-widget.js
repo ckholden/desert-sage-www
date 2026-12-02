@@ -115,7 +115,7 @@
     var title = band.querySelector('[data-reviews-band-title]');
     var list = band.querySelector('[data-reviews-band-list]');
     if (!title || !list) return;
-    title.textContent = avgText(agg) + ' stars from ' + Number(agg.count).toLocaleString('en-US') + ' guest reviews';
+    title.textContent = avgText(agg) + ' average from ' + Number(agg.count).toLocaleString('en-US') + ' guest reviews';
     list.innerHTML = reviews.slice(0, 3).map(function (r) {
       var cite = [firstName(r.reviewer_name), homeName(r, rooms), monthYear(r.review_date)].filter(Boolean).join(' · ');
       return '<figure class="quote">' +
