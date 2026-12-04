@@ -52,6 +52,9 @@
     var okText = form.getAttribute('data-ok') || 'Thank you! We will be in touch shortly.';
     var errText = 'Something went wrong. Please try again, or email contact@desertsagerentals.com.';
     var button = form.querySelector('[type="submit"]');
+    // Spam check: DSR Tasks gets how many seconds the form was open. A person
+    // takes well over a few seconds; a bot that fills it instantly does not.
+    var loadedAt = Date.now();
     function say(text, ok) {
       if (!status) return;
       status.textContent = text;
@@ -68,6 +71,7 @@
       var fallback = form.getAttribute('data-fallback');
       function post(url, encoded) {
         var data = new FormData(form);
+        if (encoded) data.append('form_secs', String(Math.round((Date.now() - loadedAt) / 1000)));
         return fetch(url, { method: 'POST', body: encoded ? new URLSearchParams(data) : data, headers: { Accept: 'application/json' } })
           .then(function (res) {
             if (res.ok) return;
