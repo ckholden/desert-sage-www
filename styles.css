@@ -352,6 +352,22 @@ h1, h2, h3, h4 {
 .cta-band { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .cta-band__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px; }
 
+/* ===== Owner FAQ (native details/summary, no script) ===== */
+.faq-list { display: flex; flex-direction: column; gap: 12px; max-width: 860px; }
+.faq { background: var(--paper); border-radius: var(--radius-card); border: 1px solid var(--line); }
+.faq__q {
+  position: relative; display: flex; align-items: center; min-height: 56px;
+  padding: 14px 56px 14px 22px; cursor: pointer; list-style: none;
+  font-family: var(--font-heading); font-size: 1.375rem; font-weight: 600; line-height: 1.25; color: var(--ink);
+}
+.faq__q::-webkit-details-marker { display: none; }
+.faq__q::after { content: '+'; position: absolute; right: 22px; top: 50%; transform: translateY(-50%); font-family: var(--font-body); font-size: 1.5rem; font-weight: 500; color: var(--sage-deep); }
+.faq[open] > .faq__q::after { content: '\2212'; }
+.faq__q:hover { color: var(--sage-deep); }
+.faq__q:focus-visible { outline: 3px solid var(--sage-deep); outline-offset: 2px; border-radius: var(--radius-card); }
+.faq__a { padding: 0 22px 20px; line-height: 1.6; }
+.faq__a p { max-width: 68ch; }
+
 /* ===== Forms (contact, rental analysis) ===== */
 .form-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 40px); align-items: start; }
 @media (max-width: 860px) { .form-layout { grid-template-columns: 1fr; } }
