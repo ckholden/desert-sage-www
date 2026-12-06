@@ -158,6 +158,8 @@ h1, h2, h3, h4 {
 .brand__name { font-family: var(--font-heading); font-weight: 600; font-size: 1.5rem; line-height: 1; white-space: nowrap; }
 
 .site-nav__list { display: flex; align-items: center; gap: 4px 28px; flex-wrap: wrap; }
+/* Five nav items: tighten the spacing just above the phone breakpoint so the bar stays one line. */
+@media (min-width: 861px) and (max-width: 1060px) { .site-nav__list { column-gap: 18px; } }
 .site-nav__list a:not(.btn) {
   display: inline-flex; align-items: center; min-height: 44px;
   color: var(--ink); font-weight: 500; font-size: 1rem; text-decoration: none;
