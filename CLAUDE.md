@@ -27,7 +27,7 @@ Claude can execute commands, make changes, and deploy without asking. Push to `m
 ## Key Notes
 - Google Fonts: Cormorant Garamond (headings) + DM Sans (body)
 - Grayscale palette, minimalist design
-- Contact form via Formspree (`mjgenydq`)
+- Contact form via Formspree (`mjgenydq`), straight to email (Dec 6 2026: moved back off DSR Tasks for spam). The rental-analysis form still posts to DSR Tasks `/api/public/contact`, with Formspree as its fallback.
 - Reviews via Trustindex widget embed (`80b094058f3034314226dddb778`)
 - Homepage has JSON-LD LocalBusiness schema
 - **Nav must be updated in ALL HTML files when changed**
