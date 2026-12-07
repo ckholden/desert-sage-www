@@ -92,9 +92,11 @@
         <div class="form-card">
           <h2>Tell us about your property</h2>
           <p class="form-card__intro">Fill out the form below and we'll send you a complimentary rental analysis with estimated earnings and recommendations.</p>
-          <form action="https://tasks.desertsagerentals.com/api/public/contact" data-fallback="https://formspree.io/f/mjgenydq" data-urlencoded method="POST" id="analysis-form" data-ajax-form data-status="form-status" data-ok="Thank you! We'll review your property details and send your rental analysis shortly.">
-            <input type="hidden" name="form" value="rental_analysis">
-            <div class="hp" aria-hidden="true"><label for="company_fax">Leave this empty</label><input type="text" id="company_fax" name="company_fax" tabindex="-1" autocomplete="off"></div>
+          <form action="https://formspree.io/f/mjgenydq" method="POST" id="analysis-form" data-ajax-form data-status="form-status" data-ok="Thank you! We'll review your property details and send your rental analysis shortly.">
+            <!-- Dec 7 2026: back to Formspree (email), off DSR Tasks: spam bots post straight to the Tasks address,
+                 so it is turned off. _gotcha is Formspree's honeypot field. -->
+            <input type="hidden" name="_subject" value="New Rental Analysis Request">
+            <div class="hp" aria-hidden="true"><label for="company_fax">Leave this empty</label><input type="text" id="company_fax" name="_gotcha" tabindex="-1" autocomplete="off"></div>
             <input type="hidden" name="_subject" value="New Rental Analysis Request">
             <div class="form-grid">
               <div class="field">
